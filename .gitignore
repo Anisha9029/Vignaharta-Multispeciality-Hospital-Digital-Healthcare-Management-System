@@ -1,0 +1,41 @@
+# Backend / Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Env / secrets (never commit active or local env files)
+.env
+.env.*
+!.env.example
+
+# Storage — uploads are user data; ignore contents but keep the folder marker
+storage/uploads/*
+!storage/uploads/.gitkeep
+
+# Node / frontend build outputs
+node_modules/
+dist/
+.vite/
+tsconfig.tsbuildinfo
+
+# Local logs and temp files
+*.log
+*.tmp
+*.temp
+TestResults/
+
+# ML artifacts (trained models, metrics and evaluation data are project assets — tracked)
+# backend/app/ml/artifacts/ is intentionally NOT ignored.
+
+# IDE
+.vscode/
+.idea/

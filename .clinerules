@@ -1,0 +1,102 @@
+# PROJECT: Vighnaharta Multispeciality Hospital, Rahuri
+# Digital Healthcare Management System with Smart Patient Care and Hospital Administration
+
+## 0. Operating rules for you (Cline)
+- Work ONE phase at a time. Never start the next phase without my approval.
+- At the start of every task read: `.clinerules`, `PROGRESS.md`, and the docs the phase names.
+- At the end of every task update `PROGRESS.md` (done / not done / known issues / next phase).
+- Before coding, show a file tree plan. After coding, run the tests and the app, and show me the results.
+- Never invent real patient data. Use clearly fake seed data only.
+- Do not claim something works unless you ran it. If something is incomplete, say so.
+- Ask me before installing anything not in the approved stack.
+- Make small, focused commits with clear messages.
+
+## 1. Everything runs LOCALLY
+- No cloud APIs, no external CDNs at runtime, no telemetry. The app must work with the internet disconnected after the one-time setup (pip/npm install and model download).
+- Fonts and icons are bundled locally (npm packages, not Google Fonts links).
+- OTP, email and SMS: implemented as a pluggable interface. The default local driver writes OTPs to the server console AND shows them in a dev-only banner. SMS/email drivers are stubs for later.
+- LLM runs locally through Ollama (default) with the Hugging Face Transformers driver as an alternative.
+- Provide one-command start scripts: `scripts/setup.(sh|bat)` and `scripts/dev.(sh|bat)`.
+
+## 2. Approved stack
+- Frontend: React 18 + Vite + TypeScript, React Router, TanStack Query, Axios, Tailwind CSS, Recharts, lucide-react icons, react-hook-form + zod.
+- Backend: Python 3.11+, FastAPI, SQLAlchemy 2.x, Alembic, Pydantic v2, python-jose (JWT), passlib[argon2], python-multipart, ReportLab (PDF).
+- Database: MySQL 8 / MariaDB (works with phpMyAdmin through XAMPP). Provide a `docker-compose.yml` as an optional alternative.
+- Data science: pandas, numpy, scikit-learn, imbalanced-learn (optional), joblib, matplotlib (reports only).
+- LLM: Qwen3-8B via Ollama (`qwen3:8b`), fallback `qwen3:4b` for low-RAM machines. Optional HF Transformers driver.
+- RAG: ChromaDB (persistent, local folder) + sentence-transformers local embeddings (`BAAI/bge-small-en-v1.5`).
+- Tests: pytest + httpx (backend), Vitest + React Testing Library (frontend).
+
+## 3. Repo structure (create exactly this)
+hms/
+  .clinerules
+  PROGRESS.md
+  README.md
+  docker-compose.yml
+  scripts/
+  docs/ (DASHBOARD_SPEC.md, DATA_SCIENCE_SPEC.md, PHASE_PROMPTS.md, ERD.md, API.md)
+  backend/
+    app/
+      main.py
+      core/ (config.py, security.py, deps.py, rbac.py, audit.py, ids.py)
+      db/ (base.py, session.py, models/, seed/)
+      schemas/
+      routers/ (auth, users, patients, doctors, nurses, pharmacy, admin, appointments, records, prescriptions, vitals, reports, notifications, analytics, ml, chatbot)
+      services/ (one service per router; routers stay thin)
+      ml/ (synthetic.py, cleaning.py, features.py, train.py, predict.py, evaluate.py, artifacts/)
+      chatbot/ (providers/, rag/, guardrails.py, prompts.py, knowledge_base/)
+      pdf/
+    alembic/
+    tests/
+    requirements.txt
+  frontend/
+    src/
+      app/ (router, providers)
+      components/ (ui/, charts/, layout/, forms/, tables/)
+      features/ (auth, patient, doctor, nurse, pharmacist, admin, chatbot, notifications)
+      lib/ (api.ts, auth.ts, format.ts)
+      styles/
+    package.json
+  storage/ (uploads/ outside web root; served only through authorized endpoints)
+
+## 4. Roles and RBAC (non-negotiable)
+Roles: PATIENT, DOCTOR, NURSE, PHARMACIST, ADMIN.
+- Enforce RBAC in the BACKEND on every endpoint via a `require_roles(...)` dependency. Hiding a button in the UI is never enough.
+- Object-level checks too: a patient reads only their own records. A doctor reads only patients with an appointment/assignment relationship (admin can read all). A nurse reads only assigned patients. A pharmacist reads only prescriptions (no clinical notes). Write a reusable `can_access_patient(user, patient_id)` policy and test it.
+- Return 403 for forbidden, 404 where revealing existence would leak data.
+- Write a pytest matrix: every endpoint x every role -> expected status.
+
+## 5. Security rules
+- Argon2 password hashing. Password policy (min 8, upper/lower/digit/symbol). Login rate limiting and temporary lockout after repeated failures.
+- JWT access token (15 min) plus refresh token (7 days, rotated, revocable, stored hashed). Logout revokes the refresh token.
+- Account activation/deactivation is checked on every request.
+- OTP: 6 digits, hashed in DB, 10-minute expiry, max 5 attempts, single use.
+- Uploads: allow-list extensions (pdf, png, jpg), size limit, random filenames, MIME sniffing, stored in `storage/`, served only via authorized endpoint.
+- Validate all input with Pydantic. Use SQLAlchemy parameterized queries only. Strict local CORS. Security headers.
+- AUDIT LOG (append-only table) for: login/logout/failed login, patient-record access, diagnosis create/update, prescription create, report upload/download, dispensing, inventory change, user-management action, role change, settings change, ML retrain. Store user, role, action, entity, entity id, IP, timestamp, and outcome.
+- Never log passwords, tokens, OTPs or full medical content.
+- Provide `scripts/backup.(sh|bat)` (mysqldump + storage zip) and a documented restore procedure.
+
+## 6. Unique ID formats (auto-generated, collision-safe)
+Patient `VMH-P-2026-000001`, Doctor `VMH-D-000001`, Nurse `VMH-N-000001`, Pharmacist `VMH-PH-000001`, Admin `VMH-A-000001`, Appointment `APT-YYYYMMDD-0001`, Prescription `RX-YYYYMMDD-0001`, Report `LAB-YYYYMMDD-0001`.
+
+## 7. Code quality
+- Type hints everywhere. TypeScript strict mode. No `any` unless justified.
+- Routers thin, logic in services, DB access in services/repositories.
+- Every list endpoint supports pagination, search, sort and filters.
+- Consistent error format: `{ "error": { "code": "...", "message": "..." } }` with user-friendly messages.
+- Each feature ships with tests. Run `pytest` and `npm test` before saying done.
+- Config via `.env` (provide `.env.example`). No secrets in code.
+
+## 8. Medical safety rules (apply to UI copy, ML and chatbot)
+- Predictions and chatbot answers are DECISION SUPPORT / GENERAL INFORMATION only. Show a clear disclaimer wherever they appear.
+- The chatbot must never: diagnose, prescribe, change a prescription, make clinical decisions, or reveal any patient's data to anyone but that same authenticated patient's own authorized info. For emergency symptoms it must direct the user to emergency care first.
+
+## 9. Branding (configurable via system settings, with defaults)
+- Name: Vighnaharta Multispeciality Hospital, Rahuri. Tagline: "A smart, secure and intelligent healthcare system for better patient care and efficient hospital management."
+- Logo placeholder in `frontend/src/assets/logo.svg` (swappable by admin upload). Hospital name, logo, phone, address, working hours, emergency number come from the `system_settings` table.
+
+## 10. Definition of done for any phase
+Code runs locally, tests pass, RBAC verified, audit events written, UI matches DASHBOARD_SPEC, loading/empty/error/success states exist, PROGRESS.md updated.
+
+

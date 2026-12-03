@@ -1,0 +1,417 @@
+{
+  "metrics": {
+    "accuracy": 0.67,
+    "precision": 0.381,
+    "recall": 0.3738,
+    "f1": 0.3774,
+    "roc_auc": 0.624,
+    "pr_auc": 0.4328,
+    "n_rows": 400,
+    "positive_rate": 0.2675
+  },
+  "confusion_matrix": {
+    "matrix": [
+      [
+        228,
+        65
+      ],
+      [
+        67,
+        40
+      ]
+    ],
+    "true_negative": 228,
+    "false_positive": 65,
+    "false_negative": 67,
+    "true_positive": 40
+  },
+  "roc_curve": {
+    "points": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.0034,
+        "tpr": 0.028
+      },
+      {
+        "fpr": 0.0068,
+        "tpr": 0.0654
+      },
+      {
+        "fpr": 0.0137,
+        "tpr": 0.0841
+      },
+      {
+        "fpr": 0.0171,
+        "tpr": 0.1028
+      },
+      {
+        "fpr": 0.0307,
+        "tpr": 0.1121
+      },
+      {
+        "fpr": 0.0341,
+        "tpr": 0.1495
+      },
+      {
+        "fpr": 0.041,
+        "tpr": 0.1589
+      },
+      {
+        "fpr": 0.0444,
+        "tpr": 0.1963
+      },
+      {
+        "fpr": 0.0614,
+        "tpr": 0.2056
+      },
+      {
+        "fpr": 0.0751,
+        "tpr": 0.2523
+      },
+      {
+        "fpr": 0.0887,
+        "tpr": 0.2617
+      },
+      {
+        "fpr": 0.1058,
+        "tpr": 0.2897
+      },
+      {
+        "fpr": 0.116,
+        "tpr": 0.2991
+      },
+      {
+        "fpr": 0.1331,
+        "tpr": 0.3364
+      },
+      {
+        "fpr": 0.1502,
+        "tpr": 0.3458
+      },
+      {
+        "fpr": 0.1706,
+        "tpr": 0.3645
+      },
+      {
+        "fpr": 0.2218,
+        "tpr": 0.3738
+      },
+      {
+        "fpr": 0.2253,
+        "tpr": 0.3925
+      },
+      {
+        "fpr": 0.256,
+        "tpr": 0.4019
+      },
+      {
+        "fpr": 0.2662,
+        "tpr": 0.4206
+      },
+      {
+        "fpr": 0.2901,
+        "tpr": 0.4299
+      },
+      {
+        "fpr": 0.2935,
+        "tpr": 0.4486
+      },
+      {
+        "fpr": 0.3379,
+        "tpr": 0.4673
+      },
+      {
+        "fpr": 0.3481,
+        "tpr": 0.486
+      },
+      {
+        "fpr": 0.3788,
+        "tpr": 0.4953
+      },
+      {
+        "fpr": 0.3857,
+        "tpr": 0.5607
+      },
+      {
+        "fpr": 0.413,
+        "tpr": 0.5701
+      },
+      {
+        "fpr": 0.4334,
+        "tpr": 0.5981
+      },
+      {
+        "fpr": 0.4608,
+        "tpr": 0.6075
+      },
+      {
+        "fpr": 0.4642,
+        "tpr": 0.6262
+      },
+      {
+        "fpr": 0.5154,
+        "tpr": 0.6449
+      },
+      {
+        "fpr": 0.5222,
+        "tpr": 0.6636
+      },
+      {
+        "fpr": 0.5529,
+        "tpr": 0.6822
+      },
+      {
+        "fpr": 0.5597,
+        "tpr": 0.7103
+      },
+      {
+        "fpr": 0.5904,
+        "tpr": 0.7196
+      },
+      {
+        "fpr": 0.5973,
+        "tpr": 0.7383
+      },
+      {
+        "fpr": 0.6485,
+        "tpr": 0.7477
+      },
+      {
+        "fpr": 0.6587,
+        "tpr": 0.7664
+      },
+      {
+        "fpr": 0.6724,
+        "tpr": 0.7757
+      },
+      {
+        "fpr": 0.6758,
+        "tpr": 0.8037
+      },
+      {
+        "fpr": 0.7031,
+        "tpr": 0.8131
+      },
+      {
+        "fpr": 0.7304,
+        "tpr": 0.8318
+      },
+      {
+        "fpr": 0.7679,
+        "tpr": 0.8411
+      },
+      {
+        "fpr": 0.7747,
+        "tpr": 0.8598
+      },
+      {
+        "fpr": 0.785,
+        "tpr": 0.8785
+      },
+      {
+        "fpr": 0.802,
+        "tpr": 0.9252
+      },
+      {
+        "fpr": 0.8464,
+        "tpr": 0.9346
+      },
+      {
+        "fpr": 0.8703,
+        "tpr": 0.9533
+      },
+      {
+        "fpr": 0.8771,
+        "tpr": 0.9626
+      },
+      {
+        "fpr": 0.9317,
+        "tpr": 0.9813
+      },
+      {
+        "fpr": 1.0,
+        "tpr": 1.0
+      }
+    ]
+  },
+  "calibration_curve": {
+    "points": [
+      {
+        "mean_predicted": 0.0705,
+        "fraction_positive": 0.0
+      },
+      {
+        "mean_predicted": 0.165,
+        "fraction_positive": 0.1111
+      },
+      {
+        "mean_predicted": 0.2529,
+        "fraction_positive": 0.2545
+      },
+      {
+        "mean_predicted": 0.3513,
+        "fraction_positive": 0.2091
+      },
+      {
+        "mean_predicted": 0.4514,
+        "fraction_positive": 0.2727
+      },
+      {
+        "mean_predicted": 0.5476,
+        "fraction_positive": 0.2128
+      },
+      {
+        "mean_predicted": 0.6504,
+        "fraction_positive": 0.4571
+      },
+      {
+        "mean_predicted": 0.7506,
+        "fraction_positive": 0.5385
+      },
+      {
+        "mean_predicted": 0.8282,
+        "fraction_positive": 0.7
+      }
+    ],
+    "bins": 10
+  },
+  "feature_importance": [
+    {
+      "feature": "booking_lead_days",
+      "importance": 0.25378
+    },
+    {
+      "feature": "age",
+      "importance": 0.24501
+    },
+    {
+      "feature": "patient_history_count",
+      "importance": 0.156537
+    },
+    {
+      "feature": "lead_time_bucket_21d+",
+      "importance": 0.082983
+    },
+    {
+      "feature": "lead_time_bucket_0-2d",
+      "importance": 0.035844
+    },
+    {
+      "feature": "department_Cardiology",
+      "importance": 0.029083
+    },
+    {
+      "feature": "is_weekend_slot_1",
+      "importance": 0.025058
+    },
+    {
+      "feature": "is_weekend_slot_0",
+      "importance": 0.024627
+    },
+    {
+      "feature": "department_Orthopedics",
+      "importance": 0.022282
+    },
+    {
+      "feature": "lead_time_bucket_3-7d",
+      "importance": 0.022243
+    },
+    {
+      "feature": "department_Dermatology",
+      "importance": 0.01948
+    },
+    {
+      "feature": "department_ENT",
+      "importance": 0.019113
+    },
+    {
+      "feature": "department_General Medicine",
+      "importance": 0.018468
+    },
+    {
+      "feature": "lead_time_bucket_8-21d",
+      "importance": 0.018092
+    },
+    {
+      "feature": "department_Pediatrics",
+      "importance": 0.01631
+    },
+    {
+      "feature": "lead_time_bucket_nan",
+      "importance": 0.011089
+    }
+  ],
+  "baselines": {
+    "majority_class": {
+      "name": "majority_class",
+      "predicted_class": 0,
+      "accuracy": 0.7325,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "logistic_regression": {
+      "name": "logistic_regression",
+      "error": "Input X contains NaN.\nLogisticRegression does not accept missing values encoded as NaN natively. For supervised learning, you might want to consider sklearn.ensemble.HistGradientBoostingClassifier and Regressor which accept missing values encoded as NaNs natively. Alternatively, it is possible to preprocess the data, for instance by using an imputer transformer in a pipeline or drop samples with missing values. See https://scikit-learn.org/stable/modules/impute.html You can find a list of all estimators that handle NaN values at the following page: https://scikit-learn.org/stable/modules/impute.html#estimators-that-handle-nan-values"
+    }
+  },
+  "fairness": {
+    "threshold": 0.1,
+    "groups": {
+      "age_group": [
+        {
+          "group": "0-17",
+          "n": 30,
+          "precision": 0.4286,
+          "recall": 0.3
+        },
+        {
+          "group": "18-34",
+          "n": 97,
+          "precision": 0.48,
+          "recall": 0.48
+        },
+        {
+          "group": "35-54",
+          "n": 153,
+          "precision": 0.2667,
+          "recall": 0.3158
+        },
+        {
+          "group": "55-64",
+          "n": 59,
+          "precision": 0.3846,
+          "recall": 0.3125
+        },
+        {
+          "group": "65+",
+          "n": 61,
+          "precision": 0.5333,
+          "recall": 0.4444
+        }
+      ]
+    },
+    "flags": [
+      {
+        "column": "age_group",
+        "metric": "precision",
+        "gap": 0.2666,
+        "better_group": "65+",
+        "worse_group": "35-54",
+        "note": "precision differs by 0.27 between '65+' and '35-54'. Review the underlying data before acting on this."
+      },
+      {
+        "column": "age_group",
+        "metric": "recall",
+        "gap": 0.18,
+        "better_group": "18-34",
+        "worse_group": "0-17",
+        "note": "recall differs by 0.18 between '18-34' and '0-17'. Review the underlying data before acting on this."
+      }
+    ]
+  },
+  "decision_support_only": true
+}

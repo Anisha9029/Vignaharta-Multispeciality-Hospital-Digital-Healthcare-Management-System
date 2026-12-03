@@ -1,0 +1,76 @@
+# ============================================================================
+#  Vighnaharta Multispeciality Hospital, Rahuri - local Docker stack
+#
+#  OPTIONAL. The primary supported setup is XAMPP/MySQL on the host
+#  (see START_HERE.bat). This file is an alternative for people who prefer
+#  containers, e.g. Docker Desktop on Windows.
+#
+#  Usage:
+#    docker compose up -d db          # start only MySQL
+#    docker compose up -d             # start MySQL + backend + frontend
+#
+#  NOTE: everything runs locally. No cloud services, no external CDNs.
+# ============================================================================
+
+services:
+  db:
+    image: mysql:8.0
+    container_name: vmh-mysql
+    restart: unless-stopped
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-vmh_hms}
+    ports:
+      - "3306:3306"
+    volumes:
+      - vmh_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p\"$$MYSQL_ROOT_PASSWORD\""]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: vmh-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: mysql+pymysql://root:${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in .env}@db:3306/${MYSQL_DATABASE:-vmh_hms}
+      SECRET_KEY: ${SECRET_KEY:?Set SECRET_KEY to a long random value in .env}
+      DEBUG: "false"
+      BACKEND_CORS_ORIGINS: '["http://localhost:5173","http://127.0.0.1:5173"]'
+      STORAGE_DIR: /app/storage/uploads
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./storage:/app/storage
+    command: >
+      sh -c "alembic upgrade head &&
+             python -m app.db.seed.seed &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: vmh-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5174:5174"
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000/api/v1
+    command: ["npm", "run", "dev", "--", "--host", "0.0.0.0", "--port", "5174"]
+
+volumes:
+  vmh_mysql_data:

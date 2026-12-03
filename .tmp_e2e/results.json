@@ -1,0 +1,62 @@
+[
+  {
+    "test": "Doctor login",
+    "result": "PASS",
+    "evidence": "http://127.0.0.1:5174/doctor"
+  },
+  {
+    "test": "Doctor My Patients shows Patient 1",
+    "result": "PASS",
+    "evidence": "doctor_my_patients.png"
+  },
+  {
+    "test": "No Not Found on My Patients",
+    "result": "PASS",
+    "evidence": "page text checked"
+  },
+  {
+    "test": "Doctor sees consultation fields",
+    "result": "PASS",
+    "evidence": "doctor_patient_detail.png"
+  },
+  {
+    "test": "Doctor sees vitals",
+    "result": "PASS",
+    "evidence": "doctor_patient_detail.png"
+  },
+  {
+    "test": "Doctor sees nurse/care info",
+    "result": "PASS",
+    "evidence": "doctor_patient_detail.png"
+  },
+  {
+    "test": "Nurse login",
+    "result": "PASS",
+    "evidence": "http://127.0.0.1:5174/nurse"
+  },
+  {
+    "test": "Nurse sees assigned patient",
+    "result": "PASS",
+    "evidence": "nurse_assigned.png"
+  },
+  {
+    "test": "Nurse sees doctor clinical info",
+    "result": "PASS",
+    "evidence": "nurse_patient.png"
+  },
+  {
+    "test": "Patient login",
+    "result": "PASS",
+    "evidence": "http://127.0.0.1:5174/patient"
+  },
+  {
+    "test": "Patient medical history has consultation",
+    "result": "PASS",
+    "evidence": "patient_history.png"
+  },
+  {
+    "test": "Patient sees diagnosis/advice",
+    "result": "PASS",
+    "evidence": "patient_history.png"
+  }
+]

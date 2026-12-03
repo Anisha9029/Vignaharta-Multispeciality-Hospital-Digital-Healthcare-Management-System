@@ -1,0 +1,543 @@
+{
+  "metrics": {
+    "accuracy": 0.8085,
+    "precision": 0.4571,
+    "recall": 0.4507,
+    "f1": 0.4539,
+    "roc_auc": 0.7492,
+    "pr_auc": 0.4267,
+    "n_rows": 402,
+    "positive_rate": 0.1766
+  },
+  "confusion_matrix": {
+    "matrix": [
+      [
+        293,
+        38
+      ],
+      [
+        39,
+        32
+      ]
+    ],
+    "true_negative": 293,
+    "false_positive": 38,
+    "false_negative": 39,
+    "true_positive": 32
+  },
+  "roc_curve": {
+    "points": [
+      {
+        "fpr": 0.0,
+        "tpr": 0.0
+      },
+      {
+        "fpr": 0.003,
+        "tpr": 0.0141
+      },
+      {
+        "fpr": 0.006,
+        "tpr": 0.0282
+      },
+      {
+        "fpr": 0.0091,
+        "tpr": 0.0423
+      },
+      {
+        "fpr": 0.0121,
+        "tpr": 0.0563
+      },
+      {
+        "fpr": 0.0151,
+        "tpr": 0.0845
+      },
+      {
+        "fpr": 0.0181,
+        "tpr": 0.0986
+      },
+      {
+        "fpr": 0.0302,
+        "tpr": 0.1127
+      },
+      {
+        "fpr": 0.0363,
+        "tpr": 0.1408
+      },
+      {
+        "fpr": 0.0393,
+        "tpr": 0.169
+      },
+      {
+        "fpr": 0.0453,
+        "tpr": 0.2676
+      },
+      {
+        "fpr": 0.0483,
+        "tpr": 0.2958
+      },
+      {
+        "fpr": 0.0604,
+        "tpr": 0.338
+      },
+      {
+        "fpr": 0.0725,
+        "tpr": 0.3803
+      },
+      {
+        "fpr": 0.0937,
+        "tpr": 0.3944
+      },
+      {
+        "fpr": 0.1057,
+        "tpr": 0.4085
+      },
+      {
+        "fpr": 0.1148,
+        "tpr": 0.4366
+      },
+      {
+        "fpr": 0.1662,
+        "tpr": 0.5211
+      },
+      {
+        "fpr": 0.1722,
+        "tpr": 0.5352
+      },
+      {
+        "fpr": 0.1873,
+        "tpr": 0.5634
+      },
+      {
+        "fpr": 0.2205,
+        "tpr": 0.5915
+      },
+      {
+        "fpr": 0.2387,
+        "tpr": 0.6197
+      },
+      {
+        "fpr": 0.2447,
+        "tpr": 0.6338
+      },
+      {
+        "fpr": 0.2659,
+        "tpr": 0.6479
+      },
+      {
+        "fpr": 0.2689,
+        "tpr": 0.662
+      },
+      {
+        "fpr": 0.284,
+        "tpr": 0.6761
+      },
+      {
+        "fpr": 0.2961,
+        "tpr": 0.6901
+      },
+      {
+        "fpr": 0.3021,
+        "tpr": 0.7042
+      },
+      {
+        "fpr": 0.3958,
+        "tpr": 0.7183
+      },
+      {
+        "fpr": 0.4048,
+        "tpr": 0.7324
+      },
+      {
+        "fpr": 0.4139,
+        "tpr": 0.7465
+      },
+      {
+        "fpr": 0.435,
+        "tpr": 0.7606
+      },
+      {
+        "fpr": 0.5166,
+        "tpr": 0.7887
+      },
+      {
+        "fpr": 0.5196,
+        "tpr": 0.8169
+      },
+      {
+        "fpr": 0.5257,
+        "tpr": 0.831
+      },
+      {
+        "fpr": 0.5921,
+        "tpr": 0.8451
+      },
+      {
+        "fpr": 0.6314,
+        "tpr": 0.8592
+      },
+      {
+        "fpr": 0.6888,
+        "tpr": 0.8732
+      },
+      {
+        "fpr": 0.716,
+        "tpr": 0.8873
+      },
+      {
+        "fpr": 0.7764,
+        "tpr": 0.9014
+      },
+      {
+        "fpr": 0.7795,
+        "tpr": 0.9296
+      },
+      {
+        "fpr": 0.8066,
+        "tpr": 0.9437
+      },
+      {
+        "fpr": 0.8248,
+        "tpr": 0.9577
+      },
+      {
+        "fpr": 0.9245,
+        "tpr": 0.9718
+      },
+      {
+        "fpr": 0.9366,
+        "tpr": 0.9859
+      },
+      {
+        "fpr": 0.994,
+        "tpr": 1.0
+      }
+    ]
+  },
+  "precision_recall_curve": {
+    "points": [
+      {
+        "precision": 0.1766,
+        "recall": 1.0
+      },
+      {
+        "precision": 0.1816,
+        "recall": 1.0
+      },
+      {
+        "precision": 0.1864,
+        "recall": 1.0
+      },
+      {
+        "precision": 0.186,
+        "recall": 0.9718
+      },
+      {
+        "precision": 0.1911,
+        "recall": 0.9718
+      },
+      {
+        "precision": 0.1966,
+        "recall": 0.9718
+      },
+      {
+        "precision": 0.1994,
+        "recall": 0.9577
+      },
+      {
+        "precision": 0.2024,
+        "recall": 0.9437
+      },
+      {
+        "precision": 0.1994,
+        "recall": 0.9014
+      },
+      {
+        "precision": 0.2058,
+        "recall": 0.9014
+      },
+      {
+        "precision": 0.2126,
+        "recall": 0.9014
+      },
+      {
+        "precision": 0.2165,
+        "recall": 0.8873
+      },
+      {
+        "precision": 0.2206,
+        "recall": 0.8732
+      },
+      {
+        "precision": 0.2288,
+        "recall": 0.8732
+      },
+      {
+        "precision": 0.2337,
+        "recall": 0.8592
+      },
+      {
+        "precision": 0.239,
+        "recall": 0.8451
+      },
+      {
+        "precision": 0.249,
+        "recall": 0.8451
+      },
+      {
+        "precision": 0.2554,
+        "recall": 0.831
+      },
+      {
+        "precision": 0.2534,
+        "recall": 0.7887
+      },
+      {
+        "precision": 0.2654,
+        "recall": 0.7887
+      },
+      {
+        "precision": 0.2786,
+        "recall": 0.7887
+      },
+      {
+        "precision": 0.2827,
+        "recall": 0.7606
+      },
+      {
+        "precision": 0.2818,
+        "recall": 0.7183
+      },
+      {
+        "precision": 0.2982,
+        "recall": 0.7183
+      },
+      {
+        "precision": 0.3168,
+        "recall": 0.7183
+      },
+      {
+        "precision": 0.3377,
+        "recall": 0.7183
+      },
+      {
+        "precision": 0.3404,
+        "recall": 0.6761
+      },
+      {
+        "precision": 0.3511,
+        "recall": 0.6479
+      },
+      {
+        "precision": 0.3636,
+        "recall": 0.6197
+      },
+      {
+        "precision": 0.3784,
+        "recall": 0.5915
+      },
+      {
+        "precision": 0.396,
+        "recall": 0.5634
+      },
+      {
+        "precision": 0.4066,
+        "recall": 0.5211
+      },
+      {
+        "precision": 0.4568,
+        "recall": 0.5211
+      },
+      {
+        "precision": 0.4648,
+        "recall": 0.4648
+      },
+      {
+        "precision": 0.4754,
+        "recall": 0.4085
+      },
+      {
+        "precision": 0.5294,
+        "recall": 0.3803
+      },
+      {
+        "precision": 0.5854,
+        "recall": 0.338
+      },
+      {
+        "precision": 0.5806,
+        "recall": 0.2535
+      },
+      {
+        "precision": 0.4762,
+        "recall": 0.1408
+      },
+      {
+        "precision": 0.5455,
+        "recall": 0.0845
+      },
+      {
+        "precision": 1.0,
+        "recall": 0.0141
+      }
+    ]
+  },
+  "calibration_curve": {
+    "points": [
+      {
+        "mean_predicted": 0.0939,
+        "fraction_positive": 0.0
+      },
+      {
+        "mean_predicted": 0.1733,
+        "fraction_positive": 0.0476
+      },
+      {
+        "mean_predicted": 0.2552,
+        "fraction_positive": 0.0732
+      },
+      {
+        "mean_predicted": 0.3424,
+        "fraction_positive": 0.1346
+      },
+      {
+        "mean_predicted": 0.4377,
+        "fraction_positive": 0.2295
+      },
+      {
+        "mean_predicted": 0.5375,
+        "fraction_positive": 0.2963
+      },
+      {
+        "mean_predicted": 0.6444,
+        "fraction_positive": 0.6087
+      },
+      {
+        "mean_predicted": 0.7479,
+        "fraction_positive": 0.5
+      },
+      {
+        "mean_predicted": 0.809,
+        "fraction_positive": 0.5
+      }
+    ],
+    "bins": 10
+  },
+  "feature_importance": [],
+  "baselines": {
+    "majority_class": {
+      "name": "majority_class",
+      "predicted_class": 0,
+      "accuracy": 0.8234,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "logistic_regression": {
+      "name": "logistic_regression",
+      "accuracy": 0.7065,
+      "precision": 0.3444,
+      "recall": 0.7324,
+      "f1": 0.4685,
+      "roc_auc": 0.7662,
+      "pr_auc": 0.4313
+    }
+  },
+  "fairness": {
+    "threshold": 0.1,
+    "groups": {
+      "gender": [
+        {
+          "group": "F",
+          "n": 191,
+          "precision": 0.5,
+          "recall": 0.5294
+        },
+        {
+          "group": "M",
+          "n": 200,
+          "precision": 0.4118,
+          "recall": 0.4
+        },
+        {
+          "group": "O",
+          "n": 9,
+          "precision": 0.0,
+          "recall": 0.0
+        },
+        {
+          "group": "Unknown",
+          "n": 2,
+          "precision": 0.0,
+          "recall": 0.0
+        }
+      ],
+      "age_group": [
+        {
+          "group": "0-17",
+          "n": 33,
+          "precision": 0.6,
+          "recall": 1.0
+        },
+        {
+          "group": "18-34",
+          "n": 94,
+          "precision": 0.5,
+          "recall": 0.3
+        },
+        {
+          "group": "35-54",
+          "n": 186,
+          "precision": 0.4359,
+          "recall": 0.4722
+        },
+        {
+          "group": "55-64",
+          "n": 49,
+          "precision": 0.625,
+          "recall": 0.5556
+        },
+        {
+          "group": "65+",
+          "n": 40,
+          "precision": 0.1667,
+          "recall": 0.3333
+        }
+      ]
+    },
+    "flags": [
+      {
+        "column": "gender",
+        "metric": "precision",
+        "gap": 0.5,
+        "better_group": "F",
+        "worse_group": "O",
+        "note": "precision differs by 0.50 between 'F' and 'O'. Review the underlying data before acting on this."
+      },
+      {
+        "column": "gender",
+        "metric": "recall",
+        "gap": 0.5294,
+        "better_group": "F",
+        "worse_group": "O",
+        "note": "recall differs by 0.53 between 'F' and 'O'. Review the underlying data before acting on this."
+      },
+      {
+        "column": "age_group",
+        "metric": "precision",
+        "gap": 0.4583,
+        "better_group": "55-64",
+        "worse_group": "65+",
+        "note": "precision differs by 0.46 between '55-64' and '65+'. Review the underlying data before acting on this."
+      },
+      {
+        "column": "age_group",
+        "metric": "recall",
+        "gap": 0.7,
+        "better_group": "0-17",
+        "worse_group": "18-34",
+        "note": "recall differs by 0.70 between '0-17' and '18-34'. Review the underlying data before acting on this."
+      }
+    ]
+  },
+  "decision_support_only": true
+}

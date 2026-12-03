@@ -1,0 +1,18 @@
+[
+  {
+    "rule": "age_outlier",
+    "detail": "40 ages outside 0-110 set to NaN"
+  },
+  {
+    "rule": "lead_negative",
+    "detail": "60 negative booking lead days set to NaN"
+  },
+  {
+    "rule": "fill_median_age",
+    "detail": "129 values"
+  },
+  {
+    "rule": "fill_median_booking_lead_days",
+    "detail": "60 values"
+  }
+]
