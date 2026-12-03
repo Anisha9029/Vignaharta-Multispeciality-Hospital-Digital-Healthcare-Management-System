@@ -191,4 +191,4 @@ def book_appointment(
         entity_id=appt.appointment_id,
         request=request,
     )
-    return appt
+    return appt        
